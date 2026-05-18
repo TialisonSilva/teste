@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '/backend/schema/structs/index.dart';
+
 import '/flutter_flow/flutter_flow_util.dart';
 
 import '/index.dart';
@@ -38,12 +40,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               builder: (context) => Container(
                 color: Colors.transparent,
                 child: Image.asset(
-                  'assets/images/Sabor_2.png',
+                  'assets/images/Sabor_Local_Logo.gif',
                   fit: BoxFit.cover,
                 ),
               ),
             )
-          : SlapshWidget(),
+          : LoginWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
@@ -53,12 +55,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
                   builder: (context) => Container(
                     color: Colors.transparent,
                     child: Image.asset(
-                      'assets/images/Sabor_2.png',
+                      'assets/images/Sabor_Local_Logo.gif',
                       fit: BoxFit.cover,
                     ),
                   ),
                 )
-              : SlapshWidget(),
+              : LoginWidget(),
         ),
         FFRoute(
           name: LoginWidget.routeName,
@@ -71,9 +73,51 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => CadastroClienteWidget(),
         ),
         FFRoute(
-          name: SlapshWidget.routeName,
-          path: SlapshWidget.routePath,
-          builder: (context, params) => SlapshWidget(),
+          name: HomepageWidget.routeName,
+          path: HomepageWidget.routePath,
+          builder: (context, params) => HomepageWidget(),
+        ),
+        FFRoute(
+          name: CatalogoBebidaWidget.routeName,
+          path: CatalogoBebidaWidget.routePath,
+          builder: (context, params) => CatalogoBebidaWidget(),
+        ),
+        FFRoute(
+          name: CatalogoSobremesasWidget.routeName,
+          path: CatalogoSobremesasWidget.routePath,
+          builder: (context, params) => CatalogoSobremesasWidget(),
+        ),
+        FFRoute(
+          name: CatalogoPratoFeitoWidget.routeName,
+          path: CatalogoPratoFeitoWidget.routePath,
+          builder: (context, params) => CatalogoPratoFeitoWidget(),
+        ),
+        FFRoute(
+          name: DetalhesItensWidget.routeName,
+          path: DetalhesItensWidget.routePath,
+          builder: (context, params) => DetalhesItensWidget(
+            nome: params.getParam(
+              'nome',
+              ParamType.String,
+            ),
+            descricao: params.getParam(
+              'descricao',
+              ParamType.String,
+            ),
+            preco: params.getParam(
+              'preco',
+              ParamType.double,
+            ),
+            imagem: params.getParam(
+              'imagem',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CarrinhoWidget.routeName,
+          path: CarrinhoWidget.routePath,
+          builder: (context, params) => CarrinhoWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -145,6 +189,7 @@ class FFParameters {
     String paramName,
     ParamType type, {
     bool isList = false,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -162,6 +207,7 @@ class FFParameters {
       param,
       type,
       isList,
+      structBuilder: structBuilder,
     );
   }
 }

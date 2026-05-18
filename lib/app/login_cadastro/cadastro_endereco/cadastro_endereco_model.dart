@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class CadastroEnderecoModel extends FlutterFlowModel<CadastroEnderecoWidget> {
+  ///  Local state fields for this component.
+
+  bool preencherCep = true;
+
   ///  State fields for stateful widgets in this component.
 
   final formKey = GlobalKey<FormState>();
@@ -15,11 +19,7 @@ class CadastroEnderecoModel extends FlutterFlowModel<CadastroEnderecoWidget> {
   String? Function(BuildContext, String?)? txtCepTextControllerValidator;
   String? _txtCepTextControllerValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ex: João Paulo da Silva is required';
-    }
-
-    if (val.length < 8) {
-      return 'Minimo 8 caracteres';
+      return 'Campo cep é obrigatorio';
     }
 
     return null;
@@ -31,27 +31,77 @@ class CadastroEnderecoModel extends FlutterFlowModel<CadastroEnderecoWidget> {
   FocusNode? txtLogradouroFocusNode;
   TextEditingController? txtLogradouroTextController;
   String? Function(BuildContext, String?)? txtLogradouroTextControllerValidator;
+  String? _txtLogradouroTextControllerValidator(
+      BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Campo logradouro é obrigatorio';
+    }
+
+    return null;
+  }
+
   // State field(s) for TxtBairro widget.
   FocusNode? txtBairroFocusNode;
   TextEditingController? txtBairroTextController;
   String? Function(BuildContext, String?)? txtBairroTextControllerValidator;
+  String? _txtBairroTextControllerValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Campo bairro é obrigatorio';
+    }
+
+    return null;
+  }
+
   // State field(s) for TxtNumero widget.
   FocusNode? txtNumeroFocusNode;
   TextEditingController? txtNumeroTextController;
   String? Function(BuildContext, String?)? txtNumeroTextControllerValidator;
+  String? _txtNumeroTextControllerValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Campo numero é obrigatorio';
+    }
+
+    return null;
+  }
+
   // State field(s) for TxtComplemento widget.
   FocusNode? txtComplementoFocusNode;
   TextEditingController? txtComplementoTextController;
   String? Function(BuildContext, String?)?
       txtComplementoTextControllerValidator;
+  String? _txtComplementoTextControllerValidator(
+      BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Campo complemento é obrigatorio';
+    }
+
+    return null;
+  }
+
   // State field(s) for TxtReferencia widget.
   FocusNode? txtReferenciaFocusNode;
   TextEditingController? txtReferenciaTextController;
   String? Function(BuildContext, String?)? txtReferenciaTextControllerValidator;
+  String? _txtReferenciaTextControllerValidator(
+      BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Campo referencia é obrigatorio';
+    }
+
+    return null;
+  }
 
   @override
   void initState(BuildContext context) {
     txtCepTextControllerValidator = _txtCepTextControllerValidator;
+    txtLogradouroTextControllerValidator =
+        _txtLogradouroTextControllerValidator;
+    txtBairroTextControllerValidator = _txtBairroTextControllerValidator;
+    txtNumeroTextControllerValidator = _txtNumeroTextControllerValidator;
+    txtComplementoTextControllerValidator =
+        _txtComplementoTextControllerValidator;
+    txtReferenciaTextControllerValidator =
+        _txtReferenciaTextControllerValidator;
   }
 
   @override

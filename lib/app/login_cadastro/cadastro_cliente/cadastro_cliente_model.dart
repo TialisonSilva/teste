@@ -1,3 +1,4 @@
+import '/backend/api_requests/api_calls.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'cadastro_cliente_widget.dart' show CadastroClienteWidget;
@@ -8,13 +9,13 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
-  // State field(s) for Nome widget.
-  FocusNode? nomeFocusNode;
-  TextEditingController? nomeTextController;
-  String? Function(BuildContext, String?)? nomeTextControllerValidator;
-  String? _nomeTextControllerValidator(BuildContext context, String? val) {
+  // State field(s) for name widget.
+  FocusNode? nameFocusNode;
+  TextEditingController? nameTextController;
+  String? Function(BuildContext, String?)? nameTextControllerValidator;
+  String? _nameTextControllerValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
-      return 'Ex: João Paulo da Silva é obrigatorio';
+      return 'Campo nome completo é obrigatorio';
     }
 
     if (val.length < 6) {
@@ -24,7 +25,27 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
     return null;
   }
 
-  // State field(s) for Email widget.
+  // State field(s) for cpf widget.
+  FocusNode? cpfFocusNode;
+  TextEditingController? cpfTextController;
+  late MaskTextInputFormatter cpfMask;
+  String? Function(BuildContext, String?)? cpfTextControllerValidator;
+  String? _cpfTextControllerValidator(BuildContext context, String? val) {
+    if (val == null || val.isEmpty) {
+      return 'Campo CPF é obrigatorio';
+    }
+
+    if (val.length < 11) {
+      return 'Requires at least 11 characters.';
+    }
+    if (val.length > 14) {
+      return 'Maximum 14 characters allowed, currently ${val.length}.';
+    }
+
+    return null;
+  }
+
+  // State field(s) for email widget.
   FocusNode? emailFocusNode;
   TextEditingController? emailTextController;
   String? Function(BuildContext, String?)? emailTextControllerValidator;
@@ -33,8 +54,8 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
       return 'Campo e-mail é obrigatorio';
     }
 
-    if (val.length < 10) {
-      return 'Requires at least 10 characters.';
+    if (val.length < 5) {
+      return 'Requires at least 5 characters.';
     }
 
     if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
@@ -60,14 +81,18 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
     return null;
   }
 
-  // State field(s) for Senha widget.
-  FocusNode? senhaFocusNode;
-  TextEditingController? senhaTextController;
-  late bool senhaVisibility;
-  String? Function(BuildContext, String?)? senhaTextControllerValidator;
-  String? _senhaTextControllerValidator(BuildContext context, String? val) {
+  // State field(s) for password widget.
+  FocusNode? passwordFocusNode;
+  TextEditingController? passwordTextController;
+  late bool passwordVisibility;
+  String? Function(BuildContext, String?)? passwordTextControllerValidator;
+  String? _passwordTextControllerValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'campo senha é obrigatorio';
+    }
+
+    if (val.length < 6) {
+      return 'Minimo de 6 caracteres';
     }
 
     return null;
@@ -85,16 +110,24 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
       return 'Confirmação de senha é obrigatorio';
     }
 
+    if (val.length < 6) {
+      return 'Minimo de 6 caracteres';
+    }
+
     return null;
   }
 
+  // Stores action output result for [Backend Call - API (authCadastro)] action in Proximo widget.
+  ApiCallResponse? postCadastro;
+
   @override
   void initState(BuildContext context) {
-    nomeTextControllerValidator = _nomeTextControllerValidator;
+    nameTextControllerValidator = _nameTextControllerValidator;
+    cpfTextControllerValidator = _cpfTextControllerValidator;
     emailTextControllerValidator = _emailTextControllerValidator;
     celularTextControllerValidator = _celularTextControllerValidator;
-    senhaVisibility = false;
-    senhaTextControllerValidator = _senhaTextControllerValidator;
+    passwordVisibility = false;
+    passwordTextControllerValidator = _passwordTextControllerValidator;
     confirmaodeSenhaVisibility = false;
     confirmaodeSenhaTextControllerValidator =
         _confirmaodeSenhaTextControllerValidator;
@@ -102,8 +135,11 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
 
   @override
   void dispose() {
-    nomeFocusNode?.dispose();
-    nomeTextController?.dispose();
+    nameFocusNode?.dispose();
+    nameTextController?.dispose();
+
+    cpfFocusNode?.dispose();
+    cpfTextController?.dispose();
 
     emailFocusNode?.dispose();
     emailTextController?.dispose();
@@ -111,8 +147,8 @@ class CadastroClienteModel extends FlutterFlowModel<CadastroClienteWidget> {
     celularFocusNode?.dispose();
     celularTextController?.dispose();
 
-    senhaFocusNode?.dispose();
-    senhaTextController?.dispose();
+    passwordFocusNode?.dispose();
+    passwordTextController?.dispose();
 
     confirmaodeSenhaFocusNode?.dispose();
     confirmaodeSenhaTextController?.dispose();

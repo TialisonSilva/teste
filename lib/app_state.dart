@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '/backend/schema/structs/index.dart';
 
 class FFAppState extends ChangeNotifier {
   static FFAppState _instance = FFAppState._internal();
@@ -72,5 +73,58 @@ class FFAppState extends ChangeNotifier {
   String get Referencia => _Referencia;
   set Referencia(String value) {
     _Referencia = value;
+  }
+
+  String _CPF = '';
+  String get CPF => _CPF;
+  set CPF(String value) {
+    _CPF = value;
+  }
+
+  String _catAtual = '';
+  String get catAtual => _catAtual;
+  set catAtual(String value) {
+    _catAtual = value;
+  }
+
+  String _calcularSubtotal = '';
+  String get calcularSubtotal => _calcularSubtotal;
+  set calcularSubtotal(String value) {
+    _calcularSubtotal = value;
+  }
+
+  List<ItemCarrinhoStruct> _carrinho = [];
+  List<ItemCarrinhoStruct> get carrinho => _carrinho;
+  set carrinho(List<ItemCarrinhoStruct> value) {
+    _carrinho = value;
+  }
+
+  void addToCarrinho(ItemCarrinhoStruct value) {
+    carrinho.add(value);
+  }
+
+  void removeFromCarrinho(ItemCarrinhoStruct value) {
+    carrinho.remove(value);
+  }
+
+  void removeAtIndexFromCarrinho(int index) {
+    carrinho.removeAt(index);
+  }
+
+  void updateCarrinhoAtIndex(
+    int index,
+    ItemCarrinhoStruct Function(ItemCarrinhoStruct) updateFn,
+  ) {
+    carrinho[index] = updateFn(_carrinho[index]);
+  }
+
+  void insertAtIndexInCarrinho(int index, ItemCarrinhoStruct value) {
+    carrinho.insert(index, value);
+  }
+
+  int _qtdSucoSelecionado = 0;
+  int get qtdSucoSelecionado => _qtdSucoSelecionado;
+  set qtdSucoSelecionado(int value) {
+    _qtdSucoSelecionado = value;
   }
 }

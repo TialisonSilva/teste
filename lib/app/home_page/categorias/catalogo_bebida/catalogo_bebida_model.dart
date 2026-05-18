@@ -1,9 +1,9 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'confirmacao_cadastroo_widget.dart' show ConfirmacaoCadastrooWidget;
+import '/index.dart';
+import 'catalogo_bebida_widget.dart' show CatalogoBebidaWidget;
 import 'package:flutter/material.dart';
 
-class ConfirmacaoCadastrooModel
-    extends FlutterFlowModel<ConfirmacaoCadastrooWidget> {
+class CatalogoBebidaModel extends FlutterFlowModel<CatalogoBebidaWidget> {
   @override
   void initState(BuildContext context) {}
 

@@ -1,3 +1,4 @@
+import '/backend/api_requests/api_calls.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'login_widget.dart' show LoginWidget;
@@ -7,11 +8,11 @@ class LoginModel extends FlutterFlowModel<LoginWidget> {
   ///  State fields for stateful widgets in this page.
 
   final formKey = GlobalKey<FormState>();
-  // State field(s) for E-mail widget.
-  FocusNode? eMailFocusNode;
-  TextEditingController? eMailTextController;
-  String? Function(BuildContext, String?)? eMailTextControllerValidator;
-  String? _eMailTextControllerValidator(BuildContext context, String? val) {
+  // State field(s) for email widget.
+  FocusNode? emailFocusNode;
+  TextEditingController? emailTextController;
+  String? Function(BuildContext, String?)? emailTextControllerValidator;
+  String? _emailTextControllerValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'Campo e-mail -e obrigatorio';
     }
@@ -26,12 +27,12 @@ class LoginModel extends FlutterFlowModel<LoginWidget> {
     return null;
   }
 
-  // State field(s) for Senha widget.
-  FocusNode? senhaFocusNode;
-  TextEditingController? senhaTextController;
-  late bool senhaVisibility;
-  String? Function(BuildContext, String?)? senhaTextControllerValidator;
-  String? _senhaTextControllerValidator(BuildContext context, String? val) {
+  // State field(s) for password widget.
+  FocusNode? passwordFocusNode;
+  TextEditingController? passwordTextController;
+  late bool passwordVisibility;
+  String? Function(BuildContext, String?)? passwordTextControllerValidator;
+  String? _passwordTextControllerValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'Caompo senha é obrigatorio';
     }
@@ -43,19 +44,22 @@ class LoginModel extends FlutterFlowModel<LoginWidget> {
     return null;
   }
 
+  // Stores action output result for [Backend Call - API (authLogin)] action in Entrar widget.
+  ApiCallResponse? apiLogin;
+
   @override
   void initState(BuildContext context) {
-    eMailTextControllerValidator = _eMailTextControllerValidator;
-    senhaVisibility = false;
-    senhaTextControllerValidator = _senhaTextControllerValidator;
+    emailTextControllerValidator = _emailTextControllerValidator;
+    passwordVisibility = false;
+    passwordTextControllerValidator = _passwordTextControllerValidator;
   }
 
   @override
   void dispose() {
-    eMailFocusNode?.dispose();
-    eMailTextController?.dispose();
+    emailFocusNode?.dispose();
+    emailTextController?.dispose();
 
-    senhaFocusNode?.dispose();
-    senhaTextController?.dispose();
+    passwordFocusNode?.dispose();
+    passwordTextController?.dispose();
   }
 }
